@@ -175,103 +175,6 @@ export function ProfilePage() {
             </div>
           )}
 
-          {/* ── Calibrated Investor Persona Card (If established) ── */}
-          {investorProfile ? (
-            <div
-              className={`p-6 rounded-3xl border transition-all ${
-                isDark
-                  ? 'bg-gradient-to-r from-violet-900/25 via-indigo-900/20 to-purple-900/20 border-violet-500/30 shadow-[0_10px_30px_rgba(139,92,246,0.15)]'
-                  : 'bg-gradient-to-r from-violet-50 via-indigo-50 to-purple-50 border-violet-200 shadow-md'
-              }`}
-            >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/8">
-                <div className="flex items-center gap-3.5">
-                  <div className="w-12 h-12 rounded-2xl bg-violet-600/20 border border-violet-500/30 flex items-center justify-center shrink-0 text-violet-400">
-                    <Award className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-violet-400">
-                      Active Calibrated Strategy
-                    </span>
-                    <h3 className="text-xl font-black tracking-tight">{investorProfile.persona}</h3>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <span
-                    className={`text-xs font-bold px-3 py-1 rounded-full border ${
-                      investorProfile.riskTier === 'High'
-                        ? 'bg-rose-500/20 text-rose-300 border-rose-500/30'
-                        : investorProfile.riskTier === 'Low'
-                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
-                        : 'bg-amber-500/20 text-amber-300 border-amber-500/30'
-                    }`}
-                  >
-                    {investorProfile.riskTier} Risk
-                  </span>
-
-                  <button
-                    onClick={() => setWizardOpen(true)}
-                    className="text-xs text-violet-400 hover:text-violet-300 underline font-semibold ml-2"
-                  >
-                    Edit Wizard
-                  </button>
-                </div>
-              </div>
-
-              {/* Persona Grid Metrics */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 text-xs">
-                <div>
-                  <span className="text-gray-400 block mb-0.5">Primary Exchange</span>
-                  <span className="font-extrabold text-sm">{investorProfile.exchange}</span>
-                </div>
-                <div>
-                  <span className="text-gray-400 block mb-0.5">Target Horizon</span>
-                  <span className="font-extrabold text-sm">{investorProfile.targetHorizonYears} Years</span>
-                </div>
-                <div>
-                  <span className="text-gray-400 block mb-0.5">Target Corpus</span>
-                  <span className="font-extrabold text-sm">
-                    ₹{parseFloat(investorProfile.targetCorpus || 0).toLocaleString('en-IN')}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-gray-400 block mb-0.5">Drawdown Limit</span>
-                  <span className="font-extrabold text-sm">{investorProfile.drawdownLimit}</span>
-                </div>
-              </div>
-            </div>
-          ) : (
-            /* Prompt to Setup Profile */
-            <div
-              className={`p-6 rounded-3xl border flex flex-col sm:flex-row items-center justify-between gap-4 ${
-                isDark ? 'bg-[#0d0d1e] border-white/8' : 'bg-white border-gray-200 shadow-sm'
-              }`}
-            >
-              <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-2xl bg-violet-600/15 border border-violet-500/25 flex items-center justify-center shrink-0 text-violet-400">
-                  <Sparkles className="w-6 h-6" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-base">Setup Your Multi-Step Investor Persona</h4>
-                  <p className="text-xs text-gray-400 mt-0.5">
-                    Configure your investment horizon, financial objectives, and risk boundaries in 4 steps.
-                  </p>
-                </div>
-              </div>
-
-              <Button
-                variant="primary"
-                size="md"
-                onClick={() => setWizardOpen(true)}
-                className="gap-2 shrink-0"
-              >
-                <span>Launch Profile Setup Wizard</span>
-                <ArrowRight className="w-4 h-4" />
-              </Button>
-            </div>
-          )}
-
           {/* ── Profile Container ── */}
           <div
             className={`rounded-3xl border p-6 sm:p-8 backdrop-blur-xl transition-all ${
@@ -412,6 +315,103 @@ export function ProfilePage() {
               </div>
             )}
           </div>
+
+          {/* ── Calibrated Investor Persona Card (If established) ── */}
+          {investorProfile ? (
+            <div
+              className={`p-6 rounded-3xl border transition-all ${
+                isDark
+                  ? 'bg-gradient-to-r from-violet-900/25 via-indigo-900/20 to-purple-900/20 border-violet-500/30 shadow-[0_10px_30px_rgba(139,92,246,0.15)]'
+                  : 'bg-gradient-to-r from-violet-50 via-indigo-50 to-purple-50 border-violet-200 shadow-md'
+              }`}
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/8">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-12 h-12 rounded-2xl bg-violet-600/20 border border-violet-500/30 flex items-center justify-center shrink-0 text-violet-400">
+                    <Award className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-violet-400">
+                      Active Calibrated Strategy
+                    </span>
+                    <h3 className="text-xl font-black tracking-tight">{investorProfile.persona}</h3>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`text-xs font-bold px-3 py-1 rounded-full border ${
+                      investorProfile.riskTier === 'High'
+                        ? 'bg-rose-500/20 text-rose-300 border-rose-500/30'
+                        : investorProfile.riskTier === 'Low'
+                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+                        : 'bg-amber-500/20 text-amber-300 border-amber-500/30'
+                    }`}
+                  >
+                    {investorProfile.riskTier} Risk
+                  </span>
+
+                  <button
+                    onClick={() => setWizardOpen(true)}
+                    className="text-xs text-violet-400 hover:text-violet-300 underline font-semibold ml-2"
+                  >
+                    Edit Wizard
+                  </button>
+                </div>
+              </div>
+
+              {/* Persona Grid Metrics */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 text-xs">
+                <div>
+                  <span className="text-gray-400 block mb-0.5">Primary Exchange</span>
+                  <span className="font-extrabold text-sm">{investorProfile.exchange}</span>
+                </div>
+                <div>
+                  <span className="text-gray-400 block mb-0.5">Target Horizon</span>
+                  <span className="font-extrabold text-sm">{investorProfile.targetHorizonYears} Years</span>
+                </div>
+                <div>
+                  <span className="text-gray-400 block mb-0.5">Target Corpus</span>
+                  <span className="font-extrabold text-sm">
+                    ₹{parseFloat(investorProfile.targetCorpus || 0).toLocaleString('en-IN')}
+                  </span>
+                </div>
+                <div>
+                  <span className="text-gray-400 block mb-0.5">Drawdown Limit</span>
+                  <span className="font-extrabold text-sm">{investorProfile.drawdownLimit}</span>
+                </div>
+              </div>
+            </div>
+          ) : (
+            /* Prompt to Setup Profile */
+            <div
+              className={`p-6 rounded-3xl border flex flex-col sm:flex-row items-center justify-between gap-4 ${
+                isDark ? 'bg-[#0d0d1e] border-white/8' : 'bg-white border-gray-200 shadow-sm'
+              }`}
+            >
+              <div className="flex items-center gap-3.5">
+                <div className="w-12 h-12 rounded-2xl bg-violet-600/15 border border-violet-500/25 flex items-center justify-center shrink-0 text-violet-400">
+                  <Sparkles className="w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-base">Setup Your Multi-Step Investor Persona</h4>
+                  <p className="text-xs text-gray-400 mt-0.5">
+                    Configure your investment horizon, financial objectives, and risk boundaries in 4 steps.
+                  </p>
+                </div>
+              </div>
+
+              <Button
+                variant="primary"
+                size="md"
+                onClick={() => setWizardOpen(true)}
+                className="gap-2 shrink-0"
+              >
+                <span>Launch Profile Setup Wizard</span>
+                <ArrowRight className="w-4 h-4" />
+              </Button>
+            </div>
+          )}
         </>
       )}
     </div>
