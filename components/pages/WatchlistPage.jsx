@@ -290,6 +290,11 @@ export function WatchlistPage() {
       <PageHeader
         title="Market Watchlist"
         description="Track real-time price action for your curated Indian stocks, monitor daily performance, and execute simulated trades with one click."
+        steps={[
+          'Search and add stocks from the Market Directory or quick-add controls.',
+          'Monitor live prices, daily percentage changes, and intraday trends.',
+          'Click Trade on any stock to buy or sell, or remove items anytime.',
+        ]}
         badge="Live Portfolio Monitor"
         badgeVariant="amber"
         badgeIcon={Star}

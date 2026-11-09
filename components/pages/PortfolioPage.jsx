@@ -130,6 +130,11 @@ export function PortfolioPage() {
       <PageHeader
         title="My Portfolio"
         description="Real-time equity valuation, cost-basis breakdown, and simulated profit/loss tracking."
+        steps={[
+          'Check your total net worth, available virtual cash, and overall P&L at the top.',
+          'Review individual holdings, average buy price, and unrealized gains in the table.',
+          'Click Trade on any holding to buy more shares or exit a position.',
+        ]}
         badge="Virtual Holdings & Net Worth"
         badgeVariant="violet"
         badgeIcon={Briefcase}

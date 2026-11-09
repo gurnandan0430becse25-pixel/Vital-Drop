@@ -43,6 +43,11 @@ export function BasketPage() {
       <PageHeader
         title="Investment Baskets & Thematic Portfolios"
         description="Construct custom multi-stock thematic baskets, allocate percentage targets, auto-calculate share quantities, and execute 1-click bulk portfolio investments."
+        steps={[
+          'Add stocks to your basket or load a thematic preset.',
+          'Set your total investment amount and adjust target percentage weights.',
+          'Review auto-calculated share quantities and execute a 1-click bulk order.',
+        ]}
         badge="Smart Rebalancer"
         badgeVariant="primary"
         breadcrumbs={[

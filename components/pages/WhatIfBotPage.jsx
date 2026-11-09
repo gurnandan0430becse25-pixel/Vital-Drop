@@ -18,6 +18,11 @@ export function WhatIfBotPage() {
       <PageHeader
         title="What-If AI Bot"
         description="Ask any investment, live stock crash, SIP compounding, insurance, or tax question and get instant data-grounded answers."
+        steps={[
+          'Type a question or pick a suggested prompt in the chat box.',
+          'Review the data-grounded breakdown and scenario numbers.',
+          'Ask follow-up questions to refine assumptions or compare options.',
+        ]}
         icon={Bot}
         badge="AI BOT"
         badgeColor="bg-fuchsia-500/15 text-fuchsia-400 border-fuchsia-500/30"

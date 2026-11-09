@@ -83,6 +83,11 @@ export function SettingsPage() {
       <PageHeader
         title="Simulator Settings"
         description="Customize your trading preferences, calibrate starting sandbox capital, and configure platform defaults."
+        steps={[
+          'Toggle theme, default exchange, or notification preferences.',
+          'Adjust starting virtual cash or reset your simulator balance if needed.',
+          'Save or reset form defaults using the action controls.',
+        ]}
         badge="Platform Preferences"
         badgeVariant="violet"
         badgeIcon={Settings}

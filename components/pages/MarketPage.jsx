@@ -21,6 +21,7 @@ import { useBasketStore } from '@/store/basketStore';
 import { Badge } from '../ui/Badge';
 import { Button } from '../ui/Button';
 import { EmptyState } from '../ui/EmptyState';
+import { PageInfoButton } from '../layout/PageHeader';
 
 const SECTORS = [
   'All',
@@ -238,12 +239,20 @@ export function MarketPage() {
             <Building2 className="w-3.5 h-3.5" />
             <span>NSE &amp; BSE Equity Directory</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Indian Stock Market
-          </h1>
-          <p className="text-sm text-gray-400 mt-1">
-            Browse, analyze, and trade 200+ bluechip, mid-cap, and emerging Indian equities in real time.
-          </p>
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+              Indian Stock Market
+            </h1>
+            <PageInfoButton
+              title="Indian Stock Market"
+              description="Browse, analyze, and trade 200+ bluechip, mid-cap, and emerging Indian equities in real time."
+              steps={[
+                'Search by stock symbol or name, or filter by exchange, sector, and market cap.',
+                'Switch between Grid and List views to scan live prices and daily changes.',
+                'Click Trade to place a simulated order, Add to Basket, or open full stock details.',
+              ]}
+            />
+          </div>
         </div>
 
         {/* View mode toggle & total count */}

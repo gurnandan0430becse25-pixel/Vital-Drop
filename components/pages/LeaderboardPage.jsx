@@ -4,6 +4,7 @@ import { Trophy, Medal, Search, TrendingUp, Award, User, Flame } from 'lucide-re
 import { useStockStore } from '@/store/stockStore';
 import { useAuthStore } from '@/store/authStore';
 import { Badge } from '../ui/Badge';
+import { PageInfoButton } from '../layout/PageHeader';
 
 const MOCK_LEADERBOARD = [
   { rank: 1, name: 'Aarav Sharma', handle: '@aarav_trades', returnPercent: 44.8, totalTrades: 142, badge: 'Alpha Bull', winRate: '78%' },
@@ -48,12 +49,20 @@ export function LeaderboardPage() {
           <Trophy className="w-3.5 h-3.5" />
           <span>Vital Drop Community Arena</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-          Trader Leaderboard
-        </h1>
-        <p className="text-sm text-gray-400 mt-2">
-          Rankings of simulated investors based on realized + unrealized percentage returns this season.
-        </p>
+        <div className="flex items-center justify-center gap-2.5 flex-wrap">
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
+            Trader Leaderboard
+          </h1>
+          <PageInfoButton
+            title="Trader Leaderboard"
+            description="Rankings of simulated investors based on realized + unrealized percentage returns this season."
+            steps={[
+              'View the top 3 podium traders and their seasonal return percentages.',
+              'Use the search bar to filter traders by name or handle.',
+              'Compare win rates, total trades, and badges across the community.',
+            ]}
+          />
+        </div>
       </div>
 
       {/* ── Top 3 Podium Cards ── */}

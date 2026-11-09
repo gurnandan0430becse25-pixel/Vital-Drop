@@ -44,6 +44,11 @@ export function DashboardLayout() {
       <PageHeader
         title="Investment Dashboard"
         description="Monitor real-time Indian stock market feeds, analyze price candles, stress-test risks, and execute zero-risk virtual trades."
+        steps={[
+          'Switch between Overview and Activity tabs, or pick a quick-select NSE/BSE stock.',
+          'Review live price charts, market benchmarks, and risk tools.',
+          'Click Buy or Sell to place simulated trades with virtual cash.',
+        ]}
         badge="Live Simulator"
         badgeVariant="violet"
         badgeIcon={LayoutDashboard}

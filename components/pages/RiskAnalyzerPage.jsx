@@ -43,6 +43,11 @@ export function RiskAnalyzerPage() {
       <PageHeader
         title="AI Risk Analyzer & Stress Tester"
         description="Calibrate your personal risk tolerance, model capital growth with SIP contributions, stress-test your equity allocations against market drawdowns, and tailor your simulator strategy."
+        steps={[
+          'Enter your age, monthly income, investment horizon, and risk preferences.',
+          'Run the analysis to see your risk score and recommended asset allocation.',
+          'Adjust SIP inputs or drawdown scenarios to test how your plan holds up.',
+        ]}
         badge="AI Risk Engine"
         badgeVariant="violet"
         badgeIcon={SlidersHorizontal}

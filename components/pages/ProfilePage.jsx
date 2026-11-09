@@ -126,6 +126,11 @@ export function ProfilePage() {
       <PageHeader
         title="My Profile & Investor Persona"
         description="Manage your credentials, review account security, and calibrate your multi-step investor setup."
+        steps={[
+          'Click Edit Profile to update your display name or email address.',
+          'Use the Profile Setup Wizard below to configure your investor persona.',
+          'Review your virtual cash balance and completed trade count at a glance.',
+        ]}
         badge="Account Management"
         badgeVariant="violet"
         badgeIcon={UserIcon}

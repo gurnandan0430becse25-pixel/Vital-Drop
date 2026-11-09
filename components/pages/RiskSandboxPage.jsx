@@ -28,6 +28,11 @@ export function RiskSandboxPage() {
       <PageHeader
         title="What-If Risk Sandbox & Stock Prediction Engine"
         description="Vital Drop — Crash. Recover. Repeat. Explore 5-year historical market data, analyze peak-to-trough drawdowns, run statistical forecasts with 95% prediction intervals, and simulate investment scenarios."
+        steps={[
+          'Search and select a stock to load its 5-year historical data and drawdown metrics.',
+          'Switch between Forecast, Scenario Simulator, and Peer Comparison tabs.',
+          'Adjust crash/recovery parameters or save scenarios to compare outcomes.',
+        ]}
         badge="Crash • Recover • Repeat"
         badgeVariant="violet"
         badgeIcon={Sparkles}
