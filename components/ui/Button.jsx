@@ -15,6 +15,7 @@ export function Button({
   className = '',
   disabled = false,
   isLoading = false,
+  loadingText = 'Loading...',
   type = 'button',
   onClick,
   ...restProps
@@ -47,14 +48,18 @@ export function Button({
     <button
       type={type}
       disabled={disabled || isLoading}
+      aria-busy={isLoading}
       onClick={onClick}
       className={`${baseStyles} ${sizeStyles} ${variantStyles} ${className}`}
       {...restProps}
     >
       {isLoading ? (
         <>
-          <span className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin shrink-0" />
-          <span>Loading...</span>
+          <span
+            aria-hidden="true"
+            className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin shrink-0"
+          />
+          <span>{loadingText}</span>
         </>
       ) : (
         children
