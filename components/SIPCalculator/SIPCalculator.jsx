@@ -1,5 +1,6 @@
 'use client';
 import { useState, useMemo } from 'react';
+import { NumberInput } from '@/components/forms/NumberInput';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, } from 'recharts';
 import { TrendingUp, Wallet, PiggyBank, BarChart2, Calculator } from 'lucide-react';
 /* ─────────────────────────────────────────────
@@ -67,17 +68,16 @@ function InputField({ id, label, value, onChange, min, max, step, prefix, suffix
       <label htmlFor={id} className={`text-xs font-semibold uppercase tracking-widest ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
         {label}
       </label>
-      <div className="relative">
-        {prefix && (<span className={`absolute left-4 top-1/2 -translate-y-1/2 text-sm font-bold ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
-            {prefix}
-          </span>)}
-        <input id={id} type="number" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className={`w-full rounded-xl border py-3 text-sm font-semibold transition-all outline-none focus:ring-2 ${prefix ? 'pl-8 pr-4' : suffix ? 'pl-4 pr-10' : 'px-4'} ${isDark
-            ? 'bg-white/5 border-white/10 text-white placeholder-gray-600 focus:ring-violet-500/40 focus:border-violet-500/50'
-            : 'bg-white border-gray-200 text-gray-800 focus:ring-violet-400/30 focus:border-violet-400'}`}/>
-        {suffix && (<span className={`absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>
-            {suffix}
-          </span>)}
-      </div>
+      <NumberInput
+        id={id}
+        min={min}
+        max={max}
+        step={step}
+        prefix={prefix || ''}
+        suffix={suffix || ''}
+        value={value}
+        onChange={(val) => onChange(Number(val))}
+      />
       {/* Range slider */}
       <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="w-full h-1.5 rounded-full appearance-none cursor-pointer accent-violet-500"/>
       <div className={`flex justify-between text-[10px] ${isDark ? 'text-gray-600' : 'text-gray-400'}`}>

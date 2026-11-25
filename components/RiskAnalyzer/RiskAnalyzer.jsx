@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { NumberInput } from '@/components/forms/NumberInput';
 import { ShieldAlert, TrendingUp, Gauge, CircleCheck, Flame, Leaf, SlidersHorizontal, } from 'lucide-react';
 const profileConfig = {
     Conservative: {
@@ -144,14 +145,16 @@ export function RiskAnalyzer({ isDark }) {
             <label htmlFor="ra-age" className={`text-xs font-semibold uppercase tracking-widest ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
               Your Age
             </label>
-            <div className="relative">
-              <input id="ra-age" type="number" min={18} max={80} value={age} onChange={(e) => setAge(Number(e.target.value))} className={`w-full rounded-xl border px-4 py-3 text-sm font-semibold transition-all outline-none focus:ring-2 ${isDark
-            ? 'bg-white/5 border-white/10 text-white placeholder-gray-600 focus:ring-violet-500/40 focus:border-violet-500/50'
-            : 'bg-white border-gray-200 text-gray-800 focus:ring-violet-400/30 focus:border-violet-400'}`}/>
-              <span className={`absolute right-4 top-1/2 -translate-y-1/2 text-sm ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>
-                years
-              </span>
-            </div>
+            <NumberInput
+              id="ra-age"
+              min={18}
+              max={80}
+              step={1}
+              prefix=""
+              suffix="years"
+              value={age}
+              onChange={(val) => setAge(Number(val))}
+            />
             <input type="range" min={18} max={80} step={1} value={age} onChange={(e) => setAge(Number(e.target.value))} className="w-full h-1.5 rounded-full appearance-none cursor-pointer accent-violet-500"/>
             <div className={`flex justify-between text-[10px] ${isDark ? 'text-gray-600' : 'text-gray-400'}`}>
               <span>18</span>

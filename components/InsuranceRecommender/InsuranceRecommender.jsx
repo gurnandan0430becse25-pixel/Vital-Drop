@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import { NumberInput } from '@/components/forms/NumberInput';
 import {
   ShieldCheck,
   TrendingUp,
@@ -138,13 +139,13 @@ export function InsuranceRecommender({ isDark: propIsDark } = {}) {
           <div className="grid grid-cols-2 gap-3.5">
             <div className="space-y-1.5">
               <label className={labelCls}>Age (Years)</label>
-              <input
-                type="number"
+              <NumberInput
                 min={18}
                 max={70}
+                step={1}
+                prefix=""
                 value={age}
-                onChange={(e) => setAge(Number(e.target.value))}
-                className={inputCls}
+                onChange={(val) => setAge(Number(val))}
               />
             </div>
             <div className="space-y-1.5">

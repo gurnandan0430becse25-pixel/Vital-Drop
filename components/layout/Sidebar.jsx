@@ -144,7 +144,7 @@ export function Sidebar({ collapsed, onToggleCollapse }) {
   return (
     <aside
       aria-label="Application Sidebar"
-      className={`hidden md:flex flex-col border-r transition-all duration-300 select-none z-30 shrink-0 ${
+      className={`hidden md:flex flex-col sticky top-0 h-screen border-r transition-all duration-300 select-none z-30 shrink-0 ${
         collapsed ? 'w-20' : 'w-64'
       } ${
         isDark
@@ -330,7 +330,9 @@ export function Sidebar({ collapsed, onToggleCollapse }) {
 
       {/* ── Sidebar Footer (User / Login / Collapse Toggle) ── */}
       <div
-        className={`p-3 border-t flex items-center justify-between gap-2 ${
+        className={`p-3 border-t flex ${
+          collapsed ? 'flex-col items-center gap-2' : 'items-center justify-between gap-2'
+        } ${
           isDark ? 'border-white/8' : 'border-gray-200'
         }`}
       >

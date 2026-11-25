@@ -1,6 +1,11 @@
+'use client';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Modal } from '../ui/Modal';
 
 export function Footer() {
+    const [demoOpen, setDemoOpen] = useState(false);
+
     return (<footer className="bg-[#040409] border-t border-white/5 pt-16 pb-8">
       <div className="max-w-screen-xl mx-auto px-6 sm:px-8">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-12">
@@ -26,7 +31,13 @@ export function Footer() {
           <div className="flex gap-8 text-sm font-medium text-gray-400">
             <a href="#" className="hover:text-white transition-colors">Features</a>
             <a href="#how-it-works" className="hover:text-white transition-colors">How it Works</a>
-            <Link to="/dashboard" className="hover:text-violet-400 transition-colors">Demo</Link>
+            <button
+              type="button"
+              onClick={() => setDemoOpen(true)}
+              className="hover:text-violet-400 transition-colors cursor-pointer"
+            >
+              Demo
+            </button>
           </div>
         </div>
         
@@ -36,5 +47,40 @@ export function Footer() {
           <p>© {new Date().getFullYear()} Vital Drop. For educational and simulation purposes only.</p>
         </div>
       </div>
+
+      <Modal
+        isOpen={demoOpen}
+        onClose={() => setDemoOpen(false)}
+        title="Getting Started with Vital Drop"
+        maxWidth="max-w-lg"
+        isDark={true}
+      >
+        <p className="text-sm text-gray-300 leading-relaxed">
+          Explore Indian equities, test market crashes, and practice investing risk-free with virtual capital.
+        </p>
+
+        <ol className="space-y-2.5 text-sm text-gray-300 list-decimal list-inside pt-2 border-t border-white/10">
+          <li>Open the <span className="text-white font-semibold">Investment Dashboard</span> to view live NSE/BSE feeds and charts.</li>
+          <li>Use <span className="text-white font-semibold">Risk Sandbox</span> or <span className="text-white font-semibold">AI Risk Analyzer</span> to stress-test portfolios and SIPs.</li>
+          <li>Place simulated <span className="text-white font-semibold">Buy / Sell</span> orders using your virtual balance and track them in <span className="text-white font-semibold">Portfolio</span>.</li>
+        </ol>
+
+        <div className="flex justify-end gap-3 pt-3 border-t border-white/10">
+          <button
+            type="button"
+            onClick={() => setDemoOpen(false)}
+            className="px-4 py-2 rounded-xl border border-white/10 text-xs font-semibold text-gray-300 hover:bg-white/5 transition-colors"
+          >
+            Close
+          </button>
+          <Link
+            to="/dashboard"
+            onClick={() => setDemoOpen(false)}
+            className="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-xs font-semibold text-white transition-colors"
+          >
+            Launch Simulator
+          </Link>
+        </div>
+      </Modal>
     </footer>);
 }
