@@ -148,7 +148,7 @@ export function DashboardActivity() {
       {/* ── CONTROLLED FILTER & SEARCH TOOLBAR ── */}
       <div
         className={`p-4 rounded-2xl border flex flex-col md:flex-row items-center justify-between gap-4 ${
-          isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-200 shadow-sm'
+          isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-200 shadow-sm'
         }`}
       >
         {/* Search Input */}
@@ -240,7 +240,7 @@ export function DashboardActivity() {
       ) : (
         <div
           className={`rounded-2xl border overflow-hidden ${
-            isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-200 shadow-sm'
+            isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-200 shadow-sm'
           }`}
         >
           <div className="overflow-x-auto">

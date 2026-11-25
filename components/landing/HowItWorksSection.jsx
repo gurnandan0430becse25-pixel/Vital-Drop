@@ -57,7 +57,7 @@ export function HowItWorksSection() {
   return (
     <section
       id="how-it-works"
-      className="bg-[#0b0b1a] py-24 border-y border-white/5 relative overflow-hidden"
+      className="bg-[#0e1015] py-24 border-y border-white/5 relative overflow-hidden"
     >
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] bg-violet-600/10 rounded-full blur-3xl pointer-events-none" />
 

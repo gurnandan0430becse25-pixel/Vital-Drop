@@ -1,7 +1,7 @@
 import { ShieldCheck, LineChart, BrainCircuit } from 'lucide-react';
 export function SolutionSection() {
-    return (<section className="bg-[#0b0b1a] py-24 border-y border-white/5 relative">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#080814] via-transparent to-[#080814] pointer-events-none"/>
+    return (<section className="bg-[#0e1015] py-24 border-y border-white/5 relative">
+      <div className="absolute inset-0 bg-gradient-to-b from-[#090a0d] via-transparent to-[#090a0d] pointer-events-none"/>
       
       <div className="max-w-screen-xl mx-auto px-6 sm:px-8 relative z-10">
         <div className="flex flex-col lg:flex-row items-center gap-16">

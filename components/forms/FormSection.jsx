@@ -21,7 +21,7 @@ export function FormSection({
     <div
       className={`rounded-2xl border p-5 sm:p-6 transition-all duration-200 ${
         isDark
-          ? 'bg-[#0d0d1a] border-white/8 shadow-[0_4px_20px_rgba(0,0,0,0.25)]'
+          ? 'bg-[#111318] border-white/8 shadow-[0_4px_20px_rgba(0,0,0,0.25)]'
           : 'bg-white border-gray-200 shadow-sm'
       } ${className}`}
     >

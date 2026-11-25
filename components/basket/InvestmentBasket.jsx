@@ -241,7 +241,7 @@ export function InvestmentBasket() {
         {/* Target Budget Card */}
         <div
           className={`p-5 rounded-2xl border transition-all ${
-            isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-200 shadow-sm'
+            isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-200 shadow-sm'
           }`}
         >
           <div className="flex items-center justify-between text-xs text-gray-400 font-semibold mb-1">
@@ -318,7 +318,7 @@ export function InvestmentBasket() {
       {/* ── Model Presets & Controls Bar ── */}
       <div
         className={`p-4 rounded-2xl border flex flex-col md:flex-row items-start md:items-center justify-between gap-4 ${
-          isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-200 shadow-sm'
+          isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-200 shadow-sm'
         }`}
       >
         <div className="flex items-center flex-wrap gap-2">
@@ -415,7 +415,7 @@ export function InvestmentBasket() {
       {isSearchOpen && (
         <div
           className={`p-4 rounded-2xl border transition-all animate-in fade-in slide-in-from-top-2 ${
-            isDark ? 'bg-[#0d0d1a] border-violet-500/30' : 'bg-white border-violet-200 shadow-md'
+            isDark ? 'bg-[#111318] border-violet-500/30' : 'bg-white border-violet-200 shadow-md'
           }`}
         >
           <div className="flex items-center justify-between mb-2">
@@ -504,7 +504,7 @@ export function InvestmentBasket() {
       {itemCount > 0 && (
         <div
           className={`p-4 rounded-2xl border space-y-2 ${
-            isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-200 shadow-sm'
+            isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-200 shadow-sm'
           }`}
         >
           <div className="flex items-center justify-between text-xs">
@@ -581,7 +581,7 @@ export function InvestmentBasket() {
                 <div
                   key={item.symbol}
                   className={`p-5 rounded-2xl border flex flex-col justify-between gap-4 transition-all ${
-                    isDark ? `bg-[#0d0d1a] ${borderAccent}` : 'bg-white border-gray-200 shadow-sm'
+                    isDark ? `bg-[#111318] ${borderAccent}` : 'bg-white border-gray-200 shadow-sm'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">

@@ -197,7 +197,7 @@ export function PortfolioPage() {
       {holdings.length > 0 && (
         <div
           className={`p-6 rounded-3xl border space-y-4 ${
-            isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-200 shadow-sm'
+            isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-200 shadow-sm'
           }`}
         >
           <div className="flex items-center justify-between">
@@ -277,7 +277,7 @@ export function PortfolioPage() {
         ) : (
           <div
             className={`rounded-3xl border overflow-hidden ${
-              isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-200 shadow-sm'
+              isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-200 shadow-sm'
             }`}
           >
             <div className="overflow-x-auto">

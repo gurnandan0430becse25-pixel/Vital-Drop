@@ -9,7 +9,7 @@ export function Card({ children, className = '', isDark = true, ...props }) {
     <div
       className={`rounded-2xl border transition-all duration-200 ${
         isDark
-          ? 'bg-[#0d0d1a] border-white/8 text-white'
+          ? 'bg-[#111318] border-white/8 text-white'
           : 'bg-white border-gray-200 text-gray-900 shadow-sm'
       } ${className}`}
       {...props}

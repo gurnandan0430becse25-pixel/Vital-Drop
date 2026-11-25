@@ -263,7 +263,7 @@ export function WhatIfSimulator({ isDark: propIsDark } = {}) {
   };
 
   const cardBg = isDark
-    ? 'bg-[#0d0d1a] border-white/10 text-white'
+    ? 'bg-[#111318] border-white/10 text-white'
     : 'bg-white border-gray-200 text-gray-900 shadow-sm';
 
   return (

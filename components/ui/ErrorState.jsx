@@ -120,7 +120,7 @@ export function ErrorState({
       role="alert"
       aria-live="polite"
       className={`rounded-2xl border flex flex-col items-center justify-center p-6 sm:p-8 text-center transition-all ${
-        isDark ? 'bg-[#0d0d1a] border-white/8 text-white' : 'bg-white border-gray-200 text-gray-900 shadow-sm'
+        isDark ? 'bg-[#111318] border-white/8 text-white' : 'bg-white border-gray-200 text-gray-900 shadow-sm'
       } ${className}`}
     >
       <div

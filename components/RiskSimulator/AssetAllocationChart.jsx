@@ -133,7 +133,7 @@ export function AssetAllocationChart({
                 outerRadius={88}
                 paddingAngle={3}
                 dataKey="value"
-                stroke={isDark ? '#0d0d1a' : '#ffffff'}
+                stroke={isDark ? '#111318' : '#ffffff'}
                 strokeWidth={3}
               >
                 {chartData.map((entry, index) => (

@@ -17,6 +17,14 @@ html {
 
 body {
   margin: 0;
+  background-color: #08090c;
+}
+
+.metallic-black-bg {
+  background-color: #08090c;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 255, 255, 0.06), transparent 60%),
+    linear-gradient(165deg, #101218 0%, #090a0d 45%, #050608 100%);
 }
 
 /* Hide native browser number input spinners globally */

@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-[#080814] text-white flex items-center justify-center p-4 sm:p-6 text-center">
+    <div className="min-h-screen bg-[#090a0d] text-white flex items-center justify-center p-4 sm:p-6 text-center">
       <div className="relative max-w-lg w-full p-8 sm:p-10 rounded-3xl border border-white/10 bg-[#0d0d1e]/90 backdrop-blur-2xl shadow-2xl space-y-6">
         {/* Glowing Drop Icon Graphic */}
         <div className="flex justify-center">

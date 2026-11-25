@@ -91,7 +91,7 @@ function InputField({ id, label, value, onChange, min, max, step, prefix, suffix
 ───────────────────────────────────────────── */
 function ResultCard({ label, value, icon, accent, isDark, }) {
     return (<div className={`rounded-2xl border p-5 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${isDark
-            ? 'bg-[#0d0d1a] border-white/8 hover:border-white/20'
+            ? 'bg-[#111318] border-white/8 hover:border-white/20'
             : 'bg-white border-gray-100 hover:border-violet-200 hover:shadow-violet-100'}`}>
       <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-lg ${accent}`}>
         {icon}
@@ -143,7 +143,7 @@ export function SIPCalculator({ isDark }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-6">
         {/* ── Left: Inputs ── */}
-        <div className={`rounded-2xl border p-6 flex flex-col gap-6 ${isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-100 shadow-sm'}`}>
+        <div className={`rounded-2xl border p-6 flex flex-col gap-6 ${isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-100 shadow-sm'}`}>
           <InputField id="sip-monthly" label="Monthly Investment" value={monthly} onChange={setMonthly} min={500} max={200000} step={500} prefix="₹" isDark={isDark}/>
 
           <InputField id="sip-years" label="Investment Duration" value={years} onChange={setYears} min={1} max={40} step={1} suffix=" yrs" isDark={isDark}/>
@@ -184,7 +184,7 @@ export function SIPCalculator({ isDark }) {
               </div>
 
               {/* Chart */}
-              <div className={`rounded-2xl border p-5 ${isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-100 shadow-sm'}`}>
+              <div className={`rounded-2xl border p-5 ${isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-100 shadow-sm'}`}>
                 <div className="flex items-center gap-2 mb-5">
                   <BarChart2 className={`w-4 h-4 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}/>
                   <h3 className={`text-sm font-semibold ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>

@@ -148,7 +148,7 @@ export function Sidebar({ collapsed, onToggleCollapse }) {
         collapsed ? 'w-20' : 'w-64'
       } ${
         isDark
-          ? 'bg-[#080814]/95 border-white/8 shadow-[4px_0_24px_rgba(0,0,0,0.4)]'
+          ? 'bg-[#090a0d]/95 border-white/8 shadow-[4px_0_24px_rgba(0,0,0,0.4)]'
           : 'bg-white border-gray-200 shadow-sm'
       }`}
     >
@@ -284,7 +284,7 @@ export function Sidebar({ collapsed, onToggleCollapse }) {
                     )}
 
                     {collapsed && item.badge && (
-                      <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-violet-500 ring-2 ring-[#080814]" />
+                      <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-violet-500 ring-2 ring-[#090a0d]" />
                     )}
                   </NavLink>
                 );

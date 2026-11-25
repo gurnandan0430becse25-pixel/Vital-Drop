@@ -5,7 +5,7 @@ import { Play, TrendingUp, Sparkles, ArrowRight } from 'lucide-react';
 
 export function DemoPreviewSection() {
   return (
-    <section className="bg-[#080814] py-24 overflow-hidden relative">
+    <section className="bg-[#090a0d] py-24 overflow-hidden relative">
       <div className="absolute inset-0 bg-violet-600/5 blur-[150px] pointer-events-none rounded-full top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px]" />
 
       <div className="max-w-screen-xl mx-auto px-6 sm:px-8 relative z-10">
@@ -30,7 +30,7 @@ export function DemoPreviewSection() {
         {/* Dashboard Mockup Preview Linking Directly to Dashboard */}
         <Link
           to="/dashboard"
-          className="block relative mx-auto w-full max-w-5xl rounded-t-[2rem] border border-white/10 bg-[#0d0d1a] shadow-2xl p-4 sm:p-6 pb-0 overflow-hidden group cursor-pointer hover:border-violet-500/40 transition-colors"
+          className="block relative mx-auto w-full max-w-5xl rounded-t-[2rem] border border-white/10 bg-[#111318] shadow-2xl p-4 sm:p-6 pb-0 overflow-hidden group cursor-pointer hover:border-violet-500/40 transition-colors"
           title="Click to open the live Investment Dashboard"
         >
           {/* Mock Header */}

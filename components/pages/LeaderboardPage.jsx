@@ -114,7 +114,7 @@ export function LeaderboardPage() {
       {/* ── Full Leaderboard Table ── */}
       <div
         className={`rounded-3xl border overflow-hidden ${
-          isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-200 shadow-sm'
+          isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-200 shadow-sm'
         }`}
       >
         {/* Search header */}

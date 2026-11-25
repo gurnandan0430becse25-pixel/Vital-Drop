@@ -14,7 +14,7 @@ import { Footer } from '@/components/landing/Footer';
  */
 export function LandingPage() {
   return (
-    <div className="min-h-screen bg-[#080814] text-gray-50 selection:bg-violet-500/30">
+    <div className="min-h-screen metallic-black-bg text-gray-50 selection:bg-violet-500/30">
       <Header />
       <main>
         <HeroSection />

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Activity, TrendingUp } from 'lucide-react';
 export function HeroSection() {
-    return (<section className="relative overflow-hidden bg-[#080814] pt-32 pb-24 lg:pt-40 lg:pb-32">
+    return (<section className="relative overflow-hidden bg-[#090a0d] pt-32 pb-24 lg:pt-40 lg:pb-32">
       {/* Abstract Background Elements */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-violet-600/20 blur-[120px] rounded-full pointer-events-none"/>
       <div className="absolute top-1/4 right-0 w-[400px] h-[400px] bg-indigo-600/10 blur-[100px] rounded-full pointer-events-none"/>
