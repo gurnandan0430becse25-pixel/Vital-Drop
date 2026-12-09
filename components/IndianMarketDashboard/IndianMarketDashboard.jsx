@@ -446,7 +446,7 @@ function StockDetailPanel({ stock, isDark, onClose, }) {
         </div>
 
         {/* Stats grid */}
-        <div className={`grid grid-cols-3 gap-px ${isDark ? 'bg-white/5' : 'bg-gray-100'}`}>
+        <div className={`grid grid-cols-1 sm:grid-cols-3 gap-px ${isDark ? 'bg-white/5' : 'bg-gray-100'}`}>
           {[
             { label: 'Day High', value: fmtINR(quote?.dayHigh ?? null) },
             { label: 'Day Low', value: fmtINR(quote?.dayLow ?? null) },

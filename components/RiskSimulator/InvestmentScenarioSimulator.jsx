@@ -244,7 +244,7 @@ export function InvestmentScenarioSimulator({
             <p className="text-xs text-gray-400">{activeResult.subtitle}</p>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <span className="text-xs text-gray-400 block mb-1">Initial Capital</span>
               <span className="text-xl sm:text-2xl font-bold font-mono text-white">

@@ -74,12 +74,12 @@ export function SearchBar() {
         setOpen(false);
     };
     const isDark = theme === 'dark';
-    return (<div ref={ref} className="relative w-full max-w-xl">
-      <div className={`flex items-center gap-3 px-4 py-2.5 rounded-2xl border transition-all duration-200 ${isDark
+    return (<div ref={ref} className="relative w-full min-w-0 max-w-xl">
+      <div className={`flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl border transition-all duration-200 min-w-0 ${isDark
             ? 'bg-[#1a1a2e]/80 border-white/10 focus-within:border-blue-500/60 focus-within:bg-[#1a1a2e]'
             : 'bg-white/80 border-gray-200 focus-within:border-blue-400 focus-within:bg-white'} backdrop-blur-sm shadow-lg`}>
         <Search className={`w-4 h-4 flex-shrink-0 ${isDark ? 'text-gray-400' : 'text-gray-400'}`}/>
-        <input type="text" placeholder="Search Indian stocks — RELIANCE, TCS, HDFC, INFY..." value={query} onChange={e => { setQuery(e.target.value); setOpen(true); }} onFocus={() => results.length > 0 && setOpen(true)} className={`flex-1 bg-transparent outline-none text-sm placeholder:text-gray-500 ${isDark ? 'text-white' : 'text-gray-900'}`}/>
+        <input type="text" placeholder="Search Indian stocks — RELIANCE, TCS, HDFC, INFY..." value={query} onChange={e => { setQuery(e.target.value); setOpen(true); }} onFocus={() => results.length > 0 && setOpen(true)} className={`flex-1 min-w-0 w-full bg-transparent outline-none text-xs sm:text-sm placeholder:text-gray-500 ${isDark ? 'text-white' : 'text-gray-900'}`}/>
         {query && (<button onClick={() => { setQuery(''); setOpen(false); }}>
             <X className="w-4 h-4 text-gray-400 hover:text-gray-600"/>
           </button>)}

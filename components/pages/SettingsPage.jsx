@@ -120,7 +120,7 @@ export function SettingsPage() {
             Set your desired paper trading balance to practice position sizing for different portfolio sizes.
           </p>
 
-          <div className="grid grid-cols-3 gap-3 pt-2">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
             {[
               { label: '₹5 Lakhs', val: 500000 },
               { label: '₹10 Lakhs (Default)', val: 1000000 },

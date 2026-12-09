@@ -36,9 +36,9 @@ export function Navbar({ onOpenMobileMenu }) {
           : 'bg-white/90 border-gray-200 shadow-sm'
       }`}
     >
-      <div className="h-full px-4 sm:px-6 flex items-center justify-between gap-3">
+      <div className="h-full px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3">
         {/* Left Side: Mobile Menu Button + Breadcrumbs */}
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0 sm:shrink">
           <button
             type="button"
             onClick={onOpenMobileMenu}
@@ -58,12 +58,12 @@ export function Navbar({ onOpenMobileMenu }) {
         </div>
 
         {/* Center: Global Instant Search Bar */}
-        <div className="flex-1 max-w-md mx-2">
+        <div className="flex-1 min-w-0 max-w-md sm:mx-2">
           <SearchBar />
         </div>
 
         {/* Right Side: Market Status, Balance, Theme, Profile */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           {/* Live Indian Market Pulse Badge */}
           <div
             className={`hidden xl:flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-bold ${
@@ -134,7 +134,7 @@ export function Navbar({ onOpenMobileMenu }) {
           ) : (
             <Link
               to="/login"
-              className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-violet-600 hover:bg-violet-500 text-white transition-all shadow-md shadow-violet-600/30 active:scale-95"
+              className="px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold bg-violet-600 hover:bg-violet-500 text-white transition-all shadow-md shadow-violet-600/30 active:scale-95 whitespace-nowrap"
             >
               Sign In
             </Link>

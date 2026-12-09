@@ -108,7 +108,7 @@ export function AppLayout() {
       />
 
       {/* ── MAIN CONTENT WRAPPER ── */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-x-hidden">
+      <div className="flex-1 flex flex-col min-w-0 overflow-x-clip">
         {/* Sticky Top Navbar */}
         <Navbar onOpenMobileMenu={() => setMobileMenuOpen(true)} />
 

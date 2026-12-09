@@ -544,7 +544,7 @@ export function ProfileSetupWizard({ onComplete, onCancel }) {
                 error={errors.drawdownLimit}
                 hint="If the market undergoes a steep correction, what is the maximum unrealized loss you can endure without panic selling?"
               >
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {['10%', '20%', '35%'].map((limit) => (
                     <button
                       key={limit}

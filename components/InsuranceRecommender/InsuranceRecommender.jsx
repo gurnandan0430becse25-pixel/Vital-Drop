@@ -136,7 +136,7 @@ export function InsuranceRecommender({ isDark: propIsDark } = {}) {
             <h3 className="font-semibold text-sm">Your Financial Profile</h3>
           </div>
 
-          <div className="grid grid-cols-2 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div className="space-y-1.5">
               <label className={labelCls}>Age (Years)</label>
               <NumberInput
@@ -213,7 +213,7 @@ export function InsuranceRecommender({ isDark: propIsDark } = {}) {
 
           <div className="space-y-2">
             <label className={labelCls}>Risk Appetite</label>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {RISK_PROFILES.map((r) => (
                 <button
                   key={r.id}
