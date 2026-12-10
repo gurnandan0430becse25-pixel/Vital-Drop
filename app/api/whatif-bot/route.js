@@ -94,6 +94,10 @@ function detectStockSymbol(query) {
 function buildDeterministicAnswer(question, mathResult, liveQuote, context) {
   const q = question.toLowerCase();
 
+  if (/^(hi|hello|hey|namaste|hii+|good\s*(morning|afternoon|evening))[\s!.,?]*$/i.test(q.trim())) {
+    return `Hi! I'm the **Vital Drop What-If AI Bot**. Ask me any stock price (e.g. *"What is RELIANCE.NS trading at?"*), an investment projection (*"What if I invest ₹10,000/month for 10 years?"*), or any question about insurance, taxes, or your portfolio!`;
+  }
+
   // 1. Live Stock Quote / Crash on a Stock
   if (liveQuote) {
     const price = liveQuote.regularMarketPrice ?? liveQuote.postMarketPrice ?? 0;
