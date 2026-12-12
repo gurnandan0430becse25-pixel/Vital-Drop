@@ -13,7 +13,7 @@ const PAGE_SIZE = 50;
 ───────────────────────────────────────────────────────── */
 const HIGHLIGHT_SYMBOLS = [
     'RELIANCE.NS', 'TCS.NS', 'HDFCBANK.NS', 'INFY.NS', 'ICICIBANK.NS',
-    'BAJFINANCE.NS', 'SBIN.NS', 'HINDUNILVR.NS', 'ITC.NS', 'TATAMOTORS.NS',
+    'BAJFINANCE.NS', 'SBIN.NS', 'HINDUNILVR.NS', 'ITC.NS', 'M&M.NS',
     'JSWSTEEL.NS', 'SUNPHARMA.NS', 'WIPRO.NS', 'AXISBANK.NS', 'LT.NS',
     'KOTAKBANK.NS', 'NTPC.NS', 'MARUTI.NS', 'BHARTIARTL.NS', 'ONGC.NS',
 ];

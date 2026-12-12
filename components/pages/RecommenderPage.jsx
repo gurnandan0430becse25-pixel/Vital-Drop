@@ -1,0 +1,30 @@
+'use client';
+
+import React from 'react';
+import { ShieldCheck } from 'lucide-react';
+import { useStockStore } from '@/store/stockStore';
+import { PageHeader } from '../layout/PageHeader';
+import { InsuranceRecommender } from '../InsuranceRecommender/InsuranceRecommender';
+
+/**
+ * RecommenderPage — Dedicated Full Page Route (/recommender)
+ */
+export function RecommenderPage() {
+  const { theme } = useStockStore();
+  const isDark = theme === 'dark';
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        title="Insurance & Mutual Funds Recommender"
+        description="Personalized Indian Term Life, Health Insurance, and Mutual Fund SIP recommendations tailored to your profile."
+        icon={ShieldCheck}
+        badge="SMART"
+        badgeColor="bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
+      />
+      <InsuranceRecommender isDark={isDark} />
+    </div>
+  );
+}
+
+export default RecommenderPage;

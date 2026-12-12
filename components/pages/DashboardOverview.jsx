@@ -118,9 +118,9 @@ export function DashboardOverview() {
           },
           {
             id: 'whatif',
-            label: 'What If',
+            label: 'What-If AI Bot',
             icon: <Wand2 className="w-4 h-4" />,
-            badge: 'NEW',
+            badge: 'AI',
             badgeStyle: isDark ? 'bg-fuchsia-500/20 text-fuchsia-300' : 'bg-fuchsia-100 text-fuchsia-700',
           },
         ].map((tab) => {

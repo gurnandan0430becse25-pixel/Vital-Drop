@@ -32,12 +32,45 @@ export function TradeModal({
   const [limitPrice, setLimitPrice] = useState('');
   const [feedback, setFeedback] = useState(null); // { type: 'success' | 'error', message: string }
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [livePrice, setLivePrice] = useState(null);
+  const [liveChangePct, setLiveChangePct] = useState(null);
+  const [priceLoading, setPriceLoading] = useState(false);
 
   // useRef for auto-focusing the quantity input
   const quantityInputRef = useRef(null);
 
   const holding = stock ? getHolding(stock.symbol) : null;
-  const currentPrice = stock?.currentPrice || stock?.price || 1000;
+  const passedPrice = stock?.currentPrice || stock?.price || 0;
+  const currentPrice = livePrice || passedPrice || 0;
+
+  // Fetch real live quote whenever modal opens for a stock
+  useEffect(() => {
+    if (!isOpen || !stock?.symbol) return;
+    let active = true;
+    setAction(initialAction);
+    setFeedback(null);
+    setLivePrice(passedPrice > 0 ? passedPrice : null);
+    setLiveChangePct(null);
+    setPriceLoading(true);
+
+    fetch(`/api/quote?symbol=${encodeURIComponent(stock.symbol)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        if (!active || !json?.data) return;
+        if (typeof json.data.currentPrice === 'number' && json.data.currentPrice > 0) {
+          setLivePrice(json.data.currentPrice);
+          setLiveChangePct(json.data.percentChange ?? null);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setPriceLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [isOpen, stock?.symbol, initialAction, passedPrice]);
 
   // Auto-focus quantity input when modal opens
   useEffect(() => {
@@ -66,6 +99,9 @@ export function TradeModal({
 
   // Validation logic
   const validationError = useMemo(() => {
+    if (currentPrice <= 0) {
+      return priceLoading ? 'Fetching live market price…' : 'Live market price unavailable for this symbol.';
+    }
     if (parsedQty <= 0) {
       return 'Quantity must be at least 1 share.';
     }
@@ -77,7 +113,7 @@ export function TradeModal({
       return `Insufficient holdings. You only hold ${owned} share(s) of ${stock?.symbol}.`;
     }
     return null;
-  }, [parsedQty, action, netTotal, balance, holding, stock?.symbol]);
+  }, [currentPrice, priceLoading, parsedQty, action, netTotal, balance, holding, stock?.symbol]);
 
   const handleSubmitOrder = (e) => {
     e.preventDefault();
@@ -151,8 +187,21 @@ export function TradeModal({
         </div>
 
         <div className="text-right">
-          <p className="text-lg font-extrabold">₹{currentPrice.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</p>
-          <span className="text-xs text-violet-400">Live Market Price</span>
+          {currentPrice > 0 ? (
+            <>
+              <p className="text-lg font-extrabold">₹{currentPrice.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+              <span className="text-xs text-violet-400">
+                {priceLoading ? 'Refreshing…' : 'Live Market Price'}
+                {liveChangePct !== null && (
+                  <span className={`ml-1.5 font-semibold ${liveChangePct >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                    ({liveChangePct >= 0 ? '+' : ''}{liveChangePct.toFixed(2)}%)
+                  </span>
+                )}
+              </span>
+            </>
+          ) : (
+            <p className="text-xs font-semibold text-violet-400 animate-pulse">Fetching live price…</p>
+          )}
         </div>
       </div>
 

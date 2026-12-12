@@ -1,5 +1,5 @@
 'use client';
-import React, { useMemo } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Briefcase,
@@ -35,19 +35,50 @@ export function PortfolioPage() {
   const { balance, holdings, totalInvested, holdingsCount } = usePortfolio();
   const { theme } = useStockStore();
   const isDark = theme === 'dark';
+  const [livePrices, setLivePrices] = useState({});
+
+  useEffect(() => {
+    if (!holdings || holdings.length === 0) return;
+    let active = true;
+
+    const fetchLivePrices = async () => {
+      try {
+        const symbols = holdings.map((h) => h.symbol).join(',');
+        const res = await fetch(`/api/quotes?symbols=${encodeURIComponent(symbols)}`);
+        if (!res.ok) return;
+        const json = await res.json();
+        if (!active || !Array.isArray(json.data)) return;
+        const priceMap = {};
+        json.data.forEach((item) => {
+          if (item?.symbol && typeof item.price === 'number' && item.price > 0) {
+            priceMap[item.symbol] = item.price;
+          }
+        });
+        setLivePrices((prev) => ({ ...prev, ...priceMap }));
+      } catch {
+        // Keep last known prices on transient error
+      }
+    };
+
+    fetchLivePrices();
+    const interval = setInterval(fetchLivePrices, 30000);
+    return () => {
+      active = false;
+      clearInterval(interval);
+    };
+  }, [holdings]);
 
   // Format INR helper
   const fmt = (val) =>
     `₹${val.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-  // Approximate current market value (in reality would match live quotes; we add modest variance to demonstrate P&L)
+  // Calculate live market valuation & P&L using /api/quotes
   const holdingsWithMetrics = useMemo(() => {
     return holdings.map((h) => {
-      // Mock market price slightly above or below avgBuyPrice to demonstrate P&L calculations
-      const currentPrice = h.avgBuyPrice * 1.045; // 4.5% overall gain simulation
+      const currentPrice = livePrices[h.symbol] ?? h.avgBuyPrice;
       const currentValue = h.quantity * currentPrice;
       const pnl = currentValue - h.totalInvested;
-      const pnlPercent = (pnl / h.totalInvested) * 100;
+      const pnlPercent = h.totalInvested > 0 ? (pnl / h.totalInvested) * 100 : 0;
 
       return {
         ...h,
@@ -57,7 +88,7 @@ export function PortfolioPage() {
         pnlPercent,
       };
     });
-  }, [holdings]);
+  }, [holdings, livePrices]);
 
   const totalCurrentValue = useMemo(() => {
     return holdingsWithMetrics.reduce((sum, h) => sum + h.currentValue, 0);

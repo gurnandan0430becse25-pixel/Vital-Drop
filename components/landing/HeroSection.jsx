@@ -32,7 +32,6 @@ export function HeroSection() {
           </Link>
           <a href="#how-it-works" className="inline-flex items-center gap-2.5 px-8 py-4 bg-white/5 text-white font-medium rounded-2xl border border-white/10 hover:bg-white/10 transition-colors backdrop-blur-md">
             <span>See How It Works</span>
-            <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30">Coming Soon</span>
           </a>
         </div>
 

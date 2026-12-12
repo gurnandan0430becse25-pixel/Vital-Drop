@@ -16,6 +16,8 @@ import { StockDetailPage } from './pages/StockDetailPage';
 import { PortfolioPage } from './pages/PortfolioPage';
 import { RiskAnalyzerPage } from './pages/RiskAnalyzerPage';
 import { RiskSandboxPage } from './pages/RiskSandboxPage';
+import { RecommenderPage } from './pages/RecommenderPage';
+import { WhatIfBotPage } from './pages/WhatIfBotPage';
 import { WatchlistPage } from './pages/WatchlistPage';
 import { BasketPage } from './pages/BasketPage';
 import { LeaderboardPage } from './pages/LeaderboardPage';
@@ -24,6 +26,7 @@ import { SettingsPage } from './pages/SettingsPage';
 import { LoginPage } from './pages/LoginPage';
 import { SignupPage } from './pages/SignupPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { GlobalVoiceAssistant } from './voice/GlobalVoiceAssistant';
 
 /**
  * AppRouter — Master Single Page Application Routing Tree
@@ -63,6 +66,12 @@ export function AppRouter() {
           {/* Dedicated What-If Risk Sandbox Page */}
           <Route path="risk-sandbox" element={<RiskSandboxPage />} />
           <Route path="what-if" element={<RiskSandboxPage />} />
+
+          {/* Dedicated Insurance & Mutual Funds Recommender Page */}
+          <Route path="recommender" element={<RecommenderPage />} />
+
+          {/* Dedicated What-If AI Bot Page */}
+          <Route path="what-if-bot" element={<WhatIfBotPage />} />
 
           {/* Dedicated Watchlist Page */}
           <Route path="watchlist" element={<WatchlistPage />} />
@@ -116,6 +125,7 @@ export function AppRouter() {
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
+      <GlobalVoiceAssistant />
     </BrowserRouter>
   );
 }

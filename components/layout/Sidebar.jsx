@@ -17,6 +17,8 @@ import {
   LogOut,
   LogIn,
   ShoppingBag,
+  ShieldCheck,
+  Bot,
 } from 'lucide-react';
 import { useStockStore } from '@/store/stockStore';
 import { useAuthStore } from '@/store/authStore';
@@ -75,6 +77,20 @@ export function Sidebar({ collapsed, onToggleCollapse }) {
           label: 'Risk Sandbox',
           icon: Sparkles,
           badge: 'WHAT-IF',
+          badgeStyle: 'bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-500/30',
+        },
+        {
+          to: '/recommender',
+          label: 'Recommender',
+          icon: ShieldCheck,
+          badge: 'NEW',
+          badgeStyle: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+        },
+        {
+          to: '/what-if-bot',
+          label: 'What-If AI Bot',
+          icon: Bot,
+          badge: 'AI',
           badgeStyle: 'bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-500/30',
         },
         {

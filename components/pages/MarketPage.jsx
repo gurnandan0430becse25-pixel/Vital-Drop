@@ -1,5 +1,5 @@
 'use client';
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Search,
@@ -44,8 +44,10 @@ const CAP_TIERS = ['All', 'Large Cap', 'Mid Cap', 'Small Cap'];
  * Child Component: StockCard
  * Demonstrates: Props, Prop Drilling (receives onTrade & onAddToBasket from parent), Reusable UI
  */
-function StockCard({ stock, onTrade, onAddToBasket, inBasket, isDark }) {
+function StockCard({ stock, liveQuote, onTrade, onAddToBasket, inBasket, isDark }) {
   const isBSE = stock.exchange === 'BSE' || stock.symbol.endsWith('.BO');
+  const price = liveQuote?.price;
+  const pct = liveQuote?.changePercent;
 
   return (
     <div
@@ -63,6 +65,19 @@ function StockCard({ stock, onTrade, onAddToBasket, inBasket, isDark }) {
           </div>
           <Badge variant={isBSE ? 'bse' : 'nse'}>{stock.exchange}</Badge>
         </div>
+
+        {typeof price === 'number' && price > 0 && (
+          <div className="flex items-baseline justify-between mt-2">
+            <span className="text-base font-extrabold">
+              ₹{price.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            </span>
+            {typeof pct === 'number' && (
+              <span className={`text-xs font-bold ${pct >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                {pct >= 0 ? '+' : ''}{pct.toFixed(2)}%
+              </span>
+            )}
+          </div>
+        )}
 
         <div className="flex flex-wrap gap-1.5 mt-3">
           <Badge variant="primary">{stock.sector}</Badge>
@@ -151,6 +166,7 @@ export function MarketPage() {
   const [exchange, setExchange] = useState('All'); // 'All' | 'NSE' | 'BSE'
   const [sortBy, setSortBy] = useState('SYMBOL_ASC');
   const [viewMode, setViewMode] = useState('grid'); // 'grid' | 'list'
+  const [liveQuotes, setLiveQuotes] = useState({});
 
   // Filter stocks using useMemo
   const filteredStocks = useMemo(() => {
@@ -169,8 +185,34 @@ export function MarketPage() {
     });
   }, [query, sector, capCategory, exchange, sortBy]);
 
+  // Fetch live quotes for top 20 visible stocks
+  useEffect(() => {
+    const topSymbols = filteredStocks.slice(0, 20).map((s) => s.symbol);
+    if (topSymbols.length === 0) return;
+    let active = true;
+
+    fetch(`/api/quotes?symbols=${encodeURIComponent(topSymbols.join(','))}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        if (!active || !Array.isArray(json?.data)) return;
+        const map = {};
+        json.data.forEach((item) => {
+          if (item?.symbol && typeof item.price === 'number' && item.price > 0) {
+            map[item.symbol] = item;
+          }
+        });
+        setLiveQuotes((prev) => ({ ...prev, ...map }));
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, [filteredStocks]);
+
   // Memoized trade trigger callback
   const handleTradeStock = useCallback((stock) => {
+    const live = liveQuotes[stock.symbol];
     window.dispatchEvent(
       new CustomEvent('vitaldrop_open_trade', {
         detail: {
@@ -179,12 +221,13 @@ export function MarketPage() {
             name: stock.name,
             exchange: stock.exchange,
             sector: stock.sector,
+            price: live?.price || 0,
           },
           initialAction: 'BUY',
         },
       })
     );
-  }, []);
+  }, [liveQuotes]);
 
   return (
     <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 py-8 space-y-6">
@@ -366,6 +409,7 @@ export function MarketPage() {
             <StockCard
               key={stock.symbol}
               stock={stock}
+              liveQuote={liveQuotes[stock.symbol]}
               onTrade={handleTradeStock}
               onAddToBasket={handleAddToBasket}
               inBasket={isInBasket(stock.symbol)}

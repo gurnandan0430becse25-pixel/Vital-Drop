@@ -28,7 +28,7 @@ const TOP_LOSERS_SYMBOLS = [
     'ADANIENT.NS',
     'COALINDIA.NS',
     'HINDUNILVR.NS',
-    'TATAMOTORS.NS',
+    'MARUTI.NS',
     'BAJFINANCE.NS',
 ];
 
@@ -38,7 +38,7 @@ function formatINR(v) {
         return '--';
     if (v >= 1_00_00_000)
         return `₹${(v / 1_00_00_000).toFixed(2)} Cr`;
-    if (v >= 1_00_00_000)
+    if (v >= 1_00_000)
         return `₹${(v / 1_00_000).toFixed(2)} L`;
     return `₹${v.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
