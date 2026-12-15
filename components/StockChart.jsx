@@ -29,7 +29,7 @@ export function StockChart() {
   const isDark = theme === 'dark';
 
   const colors = {
-    bg: isDark ? '#0d0d1a' : '#ffffff',
+    bg: isDark ? '#111318' : '#ffffff',
     text: isDark ? '#9ca3af' : '#6b7280',
     grid: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.05)',
     crosshair: '#7c3aed',
@@ -185,7 +185,7 @@ export function StockChart() {
   return (
     <div
       className={`rounded-2xl border p-5 transition-colors ${
-        isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-200 shadow-sm'
+        isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-200 shadow-sm'
       }`}
     >
       {/* Header Bar: Timeframe Filters & Hover Details */}

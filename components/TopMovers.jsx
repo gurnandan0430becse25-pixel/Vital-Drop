@@ -147,7 +147,7 @@ export function TopMovers() {
     const isDark = theme === 'dark';
 
     return (
-        <div className={`rounded-2xl border p-5 ${isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-200'}`}>
+        <div className={`rounded-2xl border p-5 ${isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-200'}`}>
             <div className="flex items-center gap-2 mb-1">
                 <Flame className="w-4 h-4 text-orange-400" />
                 <h3 className={`font-semibold text-sm ${isDark ? 'text-white' : 'text-gray-900'}`}>Top Movers</h3>

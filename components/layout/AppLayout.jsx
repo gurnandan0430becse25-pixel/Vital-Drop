@@ -83,15 +83,15 @@ export function AppLayout() {
   return (
     <div
       className={`min-h-screen flex flex-row transition-colors duration-300 relative ${
-        isDark ? 'bg-[#080814] text-white' : 'bg-gray-50 text-gray-900'
+        isDark ? 'metallic-black-bg text-white' : 'bg-gray-50 text-gray-900'
       }`}
     >
-      {/* Ambient background glows for dark mode */}
+      {/* Subtle metallic sheen & ambient lighting for dark mode */}
       {isDark && (
         <div className="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
-          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-violet-600/10 rounded-full blur-[140px]" />
-          <div className="absolute top-1/3 right-10 w-[450px] h-[450px] bg-indigo-600/10 rounded-full blur-[140px]" />
-          <div className="absolute bottom-10 left-1/3 w-[500px] h-[500px] bg-blue-600/5 rounded-full blur-[140px]" />
+          <div className="absolute -top-24 left-1/4 w-[560px] h-[360px] bg-white/[0.03] rounded-full blur-[140px]" />
+          <div className="absolute top-1/3 right-10 w-[450px] h-[450px] bg-slate-400/[0.03] rounded-full blur-[150px]" />
+          <div className="absolute bottom-10 left-1/3 w-[500px] h-[500px] bg-zinc-500/[0.03] rounded-full blur-[150px]" />
         </div>
       )}
 

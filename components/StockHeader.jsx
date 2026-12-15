@@ -158,7 +158,7 @@ export function StockHeader() {
     // If initial loading without any previous quote
     if (loading && !quote) {
         return (
-            <div className={`rounded-2xl border p-5 ${isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-200'}`}>
+            <div className={`rounded-2xl border p-5 ${isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-200'}`}>
                 <div className="flex items-start justify-between gap-4">
                     <div className="space-y-2">
                         <LoadingSkeleton width="180px" height="32px" variant="rect" isDark={isDark} />
@@ -185,7 +185,7 @@ export function StockHeader() {
     // If initial load failed completely without cached quote
     if (error && !quote) {
         return (
-            <div className={`rounded-2xl border p-5 ${isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-200'}`}>
+            <div className={`rounded-2xl border p-5 ${isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-200'}`}>
                 <ErrorState
                     errorType={errorType || 'GENERIC'}
                     message={error}
@@ -197,7 +197,7 @@ export function StockHeader() {
     }
 
     return (
-        <div className={`rounded-2xl border p-5 transition-all ${isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-200'}`}>
+        <div className={`rounded-2xl border p-5 transition-all ${isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-200'}`}>
             <div className="flex items-start justify-between gap-4 flex-wrap">
                 <div className="flex flex-col gap-1">
                     {/* Symbol + name + badges */}

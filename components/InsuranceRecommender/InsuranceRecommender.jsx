@@ -64,7 +64,7 @@ export function InsuranceRecommender({ isDark: propIsDark } = {}) {
   }, [recommendations.recommendedFunds, fundFilter]);
 
   const cardBg = isDark
-    ? 'bg-[#0d0d1a]/85 border-white/10 text-white'
+    ? 'bg-[#111318]/85 border-white/10 text-white'
     : 'bg-white border-gray-200 text-gray-900 shadow-sm';
 
   const subCardBg = isDark
@@ -154,10 +154,10 @@ export function InsuranceRecommender({ isDark: propIsDark } = {}) {
                 onChange={(e) => setDependents(Number(e.target.value))}
                 className={inputCls}
               >
-                <option value={0} className={isDark ? 'bg-[#0d0d1a]' : ''}>0 (None)</option>
-                <option value={1} className={isDark ? 'bg-[#0d0d1a]' : ''}>1 Dependent</option>
-                <option value={2} className={isDark ? 'bg-[#0d0d1a]' : ''}>2 Dependents</option>
-                <option value={3} className={isDark ? 'bg-[#0d0d1a]' : ''}>3+ Dependents</option>
+                <option value={0} className={isDark ? 'bg-[#111318]' : ''}>0 (None)</option>
+                <option value={1} className={isDark ? 'bg-[#111318]' : ''}>1 Dependent</option>
+                <option value={2} className={isDark ? 'bg-[#111318]' : ''}>2 Dependents</option>
+                <option value={3} className={isDark ? 'bg-[#111318]' : ''}>3+ Dependents</option>
               </select>
             </div>
           </div>
@@ -240,7 +240,7 @@ export function InsuranceRecommender({ isDark: propIsDark } = {}) {
               className={inputCls}
             >
               {FINANCIAL_GOALS.map((g) => (
-                <option key={g.id} value={g.id} className={isDark ? 'bg-[#0d0d1a]' : ''}>
+                <option key={g.id} value={g.id} className={isDark ? 'bg-[#111318]' : ''}>
                   {g.label}
                 </option>
               ))}

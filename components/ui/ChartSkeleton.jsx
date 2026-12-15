@@ -18,7 +18,7 @@ export function ChartSkeleton({ height = '18rem', isDark = true, message = 'Load
       aria-label={message}
       style={{ height }}
       className={`relative w-full rounded-xl overflow-hidden flex flex-col justify-between p-4 border select-none ${
-        isDark ? 'bg-[#0d0d1a] border-white/5' : 'bg-gray-50 border-gray-100'
+        isDark ? 'bg-[#111318] border-white/5' : 'bg-gray-50 border-gray-100'
       }`}
     >
       {/* Background Horizontal Grid Lines */}

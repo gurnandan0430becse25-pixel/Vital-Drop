@@ -138,7 +138,7 @@ export function RiskAnalyzer({ isDark }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-[400px_1fr] gap-6">
         {/* ── Left: Input Form ── */}
-        <div className={`rounded-2xl border p-6 flex flex-col gap-6 ${isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-100 shadow-sm'}`}>
+        <div className={`rounded-2xl border p-6 flex flex-col gap-6 ${isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-100 shadow-sm'}`}>
           {/* Age */}
           <div className="flex flex-col gap-2">
             <label htmlFor="ra-age" className={`text-xs font-semibold uppercase tracking-widest ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
@@ -258,7 +258,7 @@ export function RiskAnalyzer({ isDark }) {
               </div>
 
               {/* Summary chips */}
-              <div className={`rounded-2xl border p-4 flex flex-wrap gap-3 ${isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-100'}`}>
+              <div className={`rounded-2xl border p-4 flex flex-wrap gap-3 ${isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-100'}`}>
                 <p className={`text-xs mr-1 self-center ${isDark ? 'text-gray-500' : 'text-gray-400'}`}>
                   Based on:
                 </p>

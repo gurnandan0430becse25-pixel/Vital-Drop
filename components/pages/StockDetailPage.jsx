@@ -278,7 +278,7 @@ export function StockDetailPage() {
           {/* Header Card */}
           <div
             className={`p-6 rounded-3xl border ${
-              isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-200 shadow-sm'
+              isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-200 shadow-sm'
             }`}
           >
             {loading && !quote ? (
@@ -358,7 +358,7 @@ export function StockDetailPage() {
           {quote && (
             <div
               className={`p-6 rounded-3xl border ${
-                isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-200 shadow-sm'
+                isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-200 shadow-sm'
               }`}
             >
               <h3 className="text-sm font-bold uppercase tracking-wider text-gray-400 mb-4">
@@ -420,7 +420,7 @@ export function StockDetailPage() {
           {/* Embedded Order Execution Form */}
           <div
             className={`p-6 rounded-3xl border ${
-              isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-200 shadow-sm'
+              isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-200 shadow-sm'
             }`}
           >
             <div className="flex items-center justify-between mb-4">

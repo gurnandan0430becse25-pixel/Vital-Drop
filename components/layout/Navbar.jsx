@@ -32,7 +32,7 @@ export function Navbar({ onOpenMobileMenu }) {
     <header
       className={`sticky top-0 z-30 h-16 border-b backdrop-blur-xl transition-colors duration-200 ${
         isDark
-          ? 'bg-[#080814]/85 border-white/8 shadow-[0_4px_20px_rgba(0,0,0,0.5)]'
+          ? 'bg-[#090a0d]/85 border-white/8 shadow-[0_4px_20px_rgba(0,0,0,0.5)]'
           : 'bg-white/90 border-gray-200 shadow-sm'
       }`}
     >

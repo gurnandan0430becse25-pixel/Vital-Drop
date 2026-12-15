@@ -242,7 +242,7 @@ export function MobileNavigation({ isOpen, onClose }) {
         </div>
 
         {/* Virtual Cash & User Bottom Bar */}
-        <div className={`p-4 border-t space-y-3 ${isDark ? 'border-white/10 bg-[#080814]' : 'border-gray-200 bg-gray-50'}`}>
+        <div className={`p-4 border-t space-y-3 ${isDark ? 'border-white/10 bg-[#090a0d]' : 'border-gray-200 bg-gray-50'}`}>
           <div className="flex items-center justify-between text-xs font-semibold">
             <span className="flex items-center gap-1.5 text-gray-400">
               <Wallet className="w-3.5 h-3.5 text-emerald-400" />

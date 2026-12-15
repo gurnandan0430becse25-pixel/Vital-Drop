@@ -314,7 +314,7 @@ export function RiskAnalyzerForm({ isDark }) {
       {/* ── Form Progress Indicator ── */}
       <div
         className={`p-4 rounded-2xl border ${
-          isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-200 shadow-sm'
+          isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-200 shadow-sm'
         }`}
       >
         <FormProgress
@@ -705,7 +705,7 @@ export function RiskAnalyzerForm({ isDark }) {
           {/* Recommended Asset Allocation Matrix */}
           <div
             className={`rounded-2xl border p-6 space-y-4 ${
-              isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-200 shadow-sm'
+              isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-200 shadow-sm'
             }`}
           >
             <div className="flex items-center justify-between">

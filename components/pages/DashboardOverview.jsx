@@ -31,7 +31,7 @@ import { Button } from '../ui/Button';
 const StockChart = dynamic(() => import('@/components/StockChart').then((m) => ({ default: m.StockChart })), {
   ssr: false,
   loading: () => (
-    <div className="rounded-2xl border border-white/8 bg-[#0d0d1a] p-5 h-[380px] flex items-center justify-center">
+    <div className="rounded-2xl border border-white/8 bg-[#111318] p-5 h-[380px] flex items-center justify-center">
       <div className="flex flex-col items-center gap-3">
         <div className="w-8 h-8 border-2 border-violet-500 border-t-transparent rounded-full animate-spin" />
         <p className="text-sm text-gray-500">Loading chart…</p>
@@ -167,7 +167,7 @@ export function DashboardOverview() {
           {/* NSE / BSE Toggle + Quick Picks + Action Buttons */}
           <div
             className={`rounded-2xl border p-4 flex flex-col sm:flex-row sm:items-center gap-4 justify-between ${
-              isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-100 shadow-sm'
+              isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-100 shadow-sm'
             }`}
           >
             <div className="flex flex-wrap items-center gap-3">

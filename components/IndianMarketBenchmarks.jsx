@@ -138,7 +138,7 @@ export function IndianMarketBenchmarks({ isDark }) {
 
     return (
         <div className={`rounded-2xl border px-5 py-3.5 flex items-center gap-4 flex-wrap ${
-            isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-100 shadow-sm'
+            isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-100 shadow-sm'
         }`}>
             {/* Label */}
             <div className="flex items-center gap-2 mr-1">

@@ -69,7 +69,7 @@ function WatchlistStockCard({ item, onRemove, onTrade, onAddToBasket, inBasket, 
     <div
       className={`rounded-2xl border p-5 flex flex-col justify-between gap-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg ${
         isDark
-          ? 'bg-[#0d0d1a] border-white/8 hover:border-violet-500/30'
+          ? 'bg-[#111318] border-white/8 hover:border-violet-500/30'
           : 'bg-white border-gray-200 hover:border-violet-300 shadow-sm'
       }`}
     >
@@ -325,7 +325,7 @@ export function WatchlistPage() {
       {isSearchOpen && (
         <div
           className={`p-4 rounded-2xl border transition-all animate-in fade-in slide-in-from-top-2 relative ${
-            isDark ? 'bg-[#0d0d1a] border-violet-500/30' : 'bg-white border-violet-200 shadow-md'
+            isDark ? 'bg-[#111318] border-violet-500/30' : 'bg-white border-violet-200 shadow-md'
           }`}
         >
           <div className="relative">

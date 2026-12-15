@@ -135,7 +135,7 @@ function LiveStockCard({ stock, quote, isDark, onClick, }) {
     const isUp = (quote?.changePercent ?? 0) >= 0;
     const hasPrice = quote?.price !== null && quote?.price !== undefined;
     return (<div onClick={onClick} className={`rounded-2xl border p-4 cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl flex flex-col gap-3 ${isDark
-            ? 'bg-[#0d0d1a] border-white/8 hover:border-white/20 hover:shadow-blue-500/5'
+            ? 'bg-[#111318] border-white/8 hover:border-white/20 hover:shadow-blue-500/5'
             : 'bg-white border-gray-100 hover:border-blue-200 hover:shadow-blue-50'}`}>
       {/* Top: symbol + exchange */}
       <div className="flex items-start justify-between gap-2">
@@ -204,7 +204,7 @@ function MarketHighlightsStrip({ isDark }) {
         return [...list].sort((a, b) => ((b.quote?.volume ?? 0) - (a.quote?.volume ?? 0))).slice(0, 8);
     }, [quotes, tab]);
     const stockInfo = (symbol) => INDIAN_STOCKS.find(s => s.symbol === symbol);
-    return (<div className={`rounded-2xl border p-4 ${isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-100 shadow-sm'}`}>
+    return (<div className={`rounded-2xl border p-4 ${isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-100 shadow-sm'}`}>
       {/* Tab row */}
       <div className="flex items-center gap-3 mb-4 flex-wrap">
         <div className={`flex rounded-xl p-0.5 gap-0.5 ${isDark ? 'bg-white/5' : 'bg-gray-100'}`}>
@@ -407,7 +407,7 @@ function StockDetailPanel({ stock, isDark, onClose, }) {
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose}/>
 
       {/* Panel */}
-      <div className={`relative z-10 w-full max-w-lg rounded-3xl border shadow-2xl overflow-hidden ${isDark ? 'bg-[#0d0d1a] border-white/10' : 'bg-white border-gray-200'}`} style={{ animation: 'fadeSlideUp 0.25s ease both' }}>
+      <div className={`relative z-10 w-full max-w-lg rounded-3xl border shadow-2xl overflow-hidden ${isDark ? 'bg-[#111318] border-white/10' : 'bg-white border-gray-200'}`} style={{ animation: 'fadeSlideUp 0.25s ease both' }}>
         {/* Header */}
         <div className={`px-6 pt-6 pb-4 border-b ${isDark ? 'border-white/8' : 'border-gray-100'}`}>
           <div className="flex items-start justify-between gap-4">
@@ -454,7 +454,7 @@ function StockDetailPanel({ stock, isDark, onClose, }) {
             { label: 'Volume', value: fmtVol(quote?.volume ?? null) },
             { label: 'Market Cap', value: fmtINR(quote?.marketCap ?? null) },
             { label: '52W High', value: fmtINR(quote?.fiftyTwoWeekHigh ?? null) },
-        ].map(stat => (<div key={stat.label} className={`px-4 py-3 ${isDark ? 'bg-[#0d0d1a]' : 'bg-white'}`}>
+        ].map(stat => (<div key={stat.label} className={`px-4 py-3 ${isDark ? 'bg-[#111318]' : 'bg-white'}`}>
               <p className={`text-[9px] uppercase tracking-widest font-bold ${isDark ? 'text-gray-600' : 'text-gray-400'}`}>{stat.label}</p>
               <p className={`text-sm font-bold mt-0.5 ${loadingQuote ? 'opacity-0' : ''} ${isDark ? 'text-gray-200' : 'text-gray-800'}`}>
                 {loadingQuote ? '—' : stat.value}
@@ -493,7 +493,7 @@ function SectorOverview({ isDark }) {
     const counts = getSectorCounts();
     const total = Object.values(counts).reduce((a, b) => a + b, 0);
     const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-    return (<div className={`rounded-2xl border p-5 ${isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-100 shadow-sm'}`}>
+    return (<div className={`rounded-2xl border p-5 ${isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-100 shadow-sm'}`}>
       <div className="flex items-center gap-2 mb-4">
         <BarChart2 className={`w-4 h-4 ${isDark ? 'text-gray-400' : 'text-gray-500'}`}/>
         <h3 className={`text-sm font-semibold ${isDark ? 'text-gray-200' : 'text-gray-800'}`}>Sector Breakdown</h3>
@@ -591,7 +591,7 @@ export function IndianMarketDashboard({ isDark }) {
       <MarketHighlightsStrip isDark={isDark}/>
 
       {/* ── Filter Bar ── */}
-      <div className={`rounded-2xl border p-4 flex flex-col gap-3 ${isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-100 shadow-sm'}`}>
+      <div className={`rounded-2xl border p-4 flex flex-col gap-3 ${isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-100 shadow-sm'}`}>
         <div className="flex items-center gap-3">
           <div className={`flex-1 flex items-center gap-2 px-3 py-2.5 rounded-xl border transition-all ${isDark ? 'bg-white/5 border-white/10 focus-within:border-blue-500/50' : 'bg-gray-50 border-gray-200 focus-within:border-blue-400'}`}>
             <Search className={`w-4 h-4 flex-shrink-0 ${isDark ? 'text-gray-500' : 'text-gray-400'}`}/>
@@ -676,7 +676,7 @@ export function IndianMarketDashboard({ isDark }) {
 
         {/* Sidebar */}
         <div className="flex flex-col gap-4">
-          <div className={`rounded-2xl border p-5 ${isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-100 shadow-sm'}`}>
+          <div className={`rounded-2xl border p-5 ${isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-100 shadow-sm'}`}>
             <h3 className={`text-sm font-semibold mb-4 ${isDark ? 'text-gray-200' : 'text-gray-800'}`}>Market Summary</h3>
             <div className="flex flex-col gap-3">
               {[

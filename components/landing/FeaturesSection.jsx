@@ -30,7 +30,7 @@ export function FeaturesSection() {
             gradient: "from-emerald-600/10 to-transparent"
         }
     ];
-    return (<section className="bg-[#080814] py-24 relative">
+    return (<section className="bg-[#090a0d] py-24 relative">
       <div className="max-w-screen-xl mx-auto px-6 sm:px-8">
         <div className="mb-16">
           <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight mb-4">

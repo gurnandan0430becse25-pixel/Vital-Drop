@@ -478,7 +478,7 @@ export function GlobalVoiceAssistant() {
         <div
           className={`rounded-2xl border p-4 text-xs shadow-2xl backdrop-blur-xl w-80 ${
             isDark
-              ? 'bg-[#0d0d1a]/95 border-white/15 text-gray-200'
+              ? 'bg-[#111318]/95 border-white/15 text-gray-200'
               : 'bg-white/95 border-gray-200 text-gray-800'
           }`}
         >
@@ -507,7 +507,7 @@ export function GlobalVoiceAssistant() {
         <div
           className={`rounded-2xl border p-3.5 text-xs shadow-2xl backdrop-blur-xl w-80 max-h-60 overflow-y-auto ${
             isDark
-              ? 'bg-[#0d0d1a]/95 border-white/15 text-gray-200'
+              ? 'bg-[#111318]/95 border-white/15 text-gray-200'
               : 'bg-white/95 border-gray-200 text-gray-800'
           }`}
         >
@@ -558,7 +558,7 @@ export function GlobalVoiceAssistant() {
             wakeWordEnabled
               ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400'
               : isDark
-              ? 'bg-[#0d0d1a]/90 border-white/15 text-gray-300 hover:border-violet-500/50'
+              ? 'bg-[#111318]/90 border-white/15 text-gray-300 hover:border-violet-500/50'
               : 'bg-white border-gray-200 text-gray-700 hover:border-violet-400'
           }`}
         >
@@ -578,7 +578,7 @@ export function GlobalVoiceAssistant() {
           title={voiceReply ? 'Mute spoken replies' : 'Enable spoken replies'}
           className={`w-9 h-9 rounded-full border flex items-center justify-center shadow-lg transition-all cursor-pointer ${
             isDark
-              ? 'bg-[#0d0d1a]/90 border-white/15 text-gray-300 hover:border-violet-500/50'
+              ? 'bg-[#111318]/90 border-white/15 text-gray-300 hover:border-violet-500/50'
               : 'bg-white border-gray-200 text-gray-700 hover:border-violet-400'
           }`}
         >
@@ -591,7 +591,7 @@ export function GlobalVoiceAssistant() {
           title="Voice command examples"
           className={`w-9 h-9 rounded-full border flex items-center justify-center shadow-lg transition-all cursor-pointer ${
             isDark
-              ? 'bg-[#0d0d1a]/90 border-white/15 text-gray-300 hover:border-violet-500/50'
+              ? 'bg-[#111318]/90 border-white/15 text-gray-300 hover:border-violet-500/50'
               : 'bg-white border-gray-200 text-gray-700 hover:border-violet-400'
           }`}
         >

@@ -109,7 +109,7 @@ export function SettingsPage() {
         {/* Virtual Capital Setup */}
         <div
           className={`p-6 rounded-3xl border space-y-4 ${
-            isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-200 shadow-sm'
+            isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-200 shadow-sm'
           }`}
         >
           <div className="flex items-center gap-2 font-bold text-base">
@@ -164,7 +164,7 @@ export function SettingsPage() {
         {/* Trading Defaults */}
         <div
           className={`p-6 rounded-3xl border space-y-4 ${
-            isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-200 shadow-sm'
+            isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-200 shadow-sm'
           }`}
         >
           <div className="flex items-center gap-2 font-bold text-base">

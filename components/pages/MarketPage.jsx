@@ -54,7 +54,7 @@ function StockCard({ stock, liveQuote, onTrade, onAddToBasket, inBasket, isDark 
     <div
       className={`rounded-2xl border p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg ${
         isDark
-          ? 'bg-[#0d0d1a] border-white/8 hover:border-violet-500/40 hover:shadow-violet-600/5'
+          ? 'bg-[#111318] border-white/8 hover:border-violet-500/40 hover:shadow-violet-600/5'
           : 'bg-white border-gray-200 hover:border-violet-300 shadow-sm'
       }`}
     >
@@ -287,7 +287,7 @@ export function MarketPage() {
       {/* ── CONTROLLED FILTER TOOLBAR ── */}
       <div
         className={`p-4 rounded-2xl border space-y-4 ${
-          isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-200 shadow-sm'
+          isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-200 shadow-sm'
         }`}
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -430,7 +430,7 @@ export function MarketPage() {
         /* LIST VIEW */
         <div
           className={`rounded-2xl border overflow-hidden ${
-            isDark ? 'bg-[#0d0d1a] border-white/8' : 'bg-white border-gray-200 shadow-sm'
+            isDark ? 'bg-[#111318] border-white/8' : 'bg-white border-gray-200 shadow-sm'
           }`}
         >
           <div className="overflow-x-auto">
