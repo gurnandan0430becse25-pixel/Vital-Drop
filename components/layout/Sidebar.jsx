@@ -313,7 +313,7 @@ export function Sidebar({ collapsed, onToggleCollapse }) {
               </span>
               <span className="text-[10px] uppercase font-bold tracking-wider">Active</span>
             </div>
-            <div className="text-base font-extrabold tracking-tight">
+            <div className="text-base font-extrabold tracking-tight tabular-nums">
               ₹{balance.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
             </div>
           </Link>
@@ -339,17 +339,23 @@ export function Sidebar({ collapsed, onToggleCollapse }) {
         {!collapsed ? (
           user ? (
             <div className="flex items-center gap-2.5 min-w-0 flex-1">
-              <div className="w-8 h-8 rounded-full bg-violet-600/30 border border-violet-500/40 text-violet-300 font-bold flex items-center justify-center text-xs shrink-0">
-                {user.name ? user.name.charAt(0).toUpperCase() : 'U'}
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold truncate leading-tight">{user.name || 'Investor'}</p>
-                <p className="text-[10px] text-gray-500 truncate">{user.email || 'Free Tier'}</p>
-              </div>
+              <Link
+                to="/profile"
+                title="View Profile"
+                className="flex items-center gap-2.5 min-w-0 flex-1 rounded-lg p-1 -m-1 hover:bg-white/5 transition-colors"
+              >
+                <div className="w-8 h-8 rounded-full bg-violet-600/30 border border-violet-500/40 text-violet-300 font-bold flex items-center justify-center text-xs shrink-0">
+                  {user.name ? user.name.charAt(0).toUpperCase() : 'U'}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-bold truncate leading-tight">{user.name || 'Investor'}</p>
+                  <p className="text-[10px] text-gray-500 truncate">{user.email || 'Free Tier'}</p>
+                </div>
+              </Link>
               <button
                 onClick={logout}
                 title="Sign Out"
-                className="p-1.5 rounded-lg text-gray-400 hover:text-red-400 hover:bg-white/5 transition-colors"
+                className="p-1.5 rounded-lg text-gray-400 hover:text-red-400 hover:bg-white/5 transition-colors shrink-0"
               >
                 <LogOut className="w-3.5 h-3.5" />
               </button>

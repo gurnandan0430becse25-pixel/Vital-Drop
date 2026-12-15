@@ -14,7 +14,7 @@ export function RecommenderPage() {
   const isDark = theme === 'dark';
 
   return (
-    <div className="space-y-6">
+    <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 py-6 space-y-6">
       <PageHeader
         title="Insurance & Mutual Funds Recommender"
         description="Personalized Indian Term Life, Health Insurance, and Mutual Fund SIP recommendations tailored to your profile."

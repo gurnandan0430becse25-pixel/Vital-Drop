@@ -38,7 +38,7 @@ export function BasketPage() {
   const { balance } = usePortfolio();
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-300">
+    <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 py-6 space-y-6 animate-in fade-in duration-300">
       {/* Page Header */}
       <PageHeader
         title="Investment Baskets & Thematic Portfolios"

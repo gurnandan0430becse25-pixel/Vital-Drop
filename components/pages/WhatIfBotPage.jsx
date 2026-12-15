@@ -14,7 +14,7 @@ export function WhatIfBotPage() {
   const isDark = theme === 'dark';
 
   return (
-    <div className="space-y-6">
+    <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 py-6 space-y-6">
       <PageHeader
         title="What-If AI Bot"
         description="Ask any investment, live stock crash, SIP compounding, insurance, or tax question and get instant data-grounded answers."

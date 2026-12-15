@@ -91,7 +91,7 @@ export function Navbar({ onOpenMobileMenu }) {
             }`}
           >
             <Wallet className="w-3.5 h-3.5 shrink-0" />
-            <span>₹{balance.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</span>
+            <span className="tabular-nums">₹{balance.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</span>
           </Link>
 
           {/* Quick Investment Basket Cart Trigger */}
