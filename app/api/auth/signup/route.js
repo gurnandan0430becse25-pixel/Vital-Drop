@@ -1,10 +1,24 @@
 import { NextResponse } from 'next/server';
+import { randomUUID } from 'crypto';
 import { getDB, saveDB, findUserByEmail } from '@/lib/db';
 import { encrypt, setSessionCookie } from '@/lib/jwt';
 import bcrypt from 'bcryptjs';
+
+export const runtime = 'nodejs';
+
 export async function POST(request) {
     try {
-        const { name, email, password } = await request.json();
+        let body;
+        try {
+            body = await request.json();
+        } catch {
+            return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
+        }
+
+        const name = typeof body?.name === 'string' ? body.name.trim() : '';
+        const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
+        const password = typeof body?.password === 'string' ? body.password : '';
+
         if (!name || !email || !password) {
             return NextResponse.json({ error: 'All fields are required' }, { status: 400 });
         }
@@ -14,9 +28,9 @@ export async function POST(request) {
         const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(password, salt);
         const newUser = {
-            id: crypto.randomUUID(),
+            id: randomUUID(),
             name,
-            email: email.toLowerCase(),
+            email,
             password: hashedPassword,
             createdAt: new Date().toISOString()
         };
@@ -30,6 +44,6 @@ export async function POST(request) {
     }
     catch (error) {
         console.error('Signup error:', error);
-        return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+        return NextResponse.json({ error: error?.message || 'Internal server error' }, { status: 500 });
     }
 }

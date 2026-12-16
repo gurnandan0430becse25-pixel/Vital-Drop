@@ -1,5 +1,5 @@
 'use client';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { useStockStore } from '@/store/stockStore';
 import { useAuthStore } from '@/store/authStore';
@@ -45,6 +45,7 @@ export function AppLayout() {
 
   // Mobile menu drawer open state
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const closeMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
 
   // Global Trade Modal state (lifted state so any page/card can trigger a trade)
   const [tradeModalState, setTradeModalState] = useState({
@@ -104,7 +105,7 @@ export function AppLayout() {
       {/* ── MOBILE NAVIGATION DRAWER ── */}
       <MobileNavigation
         isOpen={mobileMenuOpen}
-        onClose={() => setMobileMenuOpen(false)}
+        onClose={closeMobileMenu}
       />
 
       {/* ── MAIN CONTENT WRAPPER ── */}

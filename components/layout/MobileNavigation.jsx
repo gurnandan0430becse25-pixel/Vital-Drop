@@ -1,5 +1,5 @@
 'use client';
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import {
   X,
@@ -42,10 +42,15 @@ export function MobileNavigation({ isOpen, onClose }) {
   const location = useLocation();
   const isDark = theme === 'dark';
 
+  const prevPathnameRef = useRef(location.pathname);
+
   // Close drawer on route change
   useEffect(() => {
-    if (isOpen) {
-      onClose();
+    if (prevPathnameRef.current !== location.pathname) {
+      prevPathnameRef.current = location.pathname;
+      if (isOpen) {
+        onClose();
+      }
     }
   }, [location.pathname, isOpen, onClose]);
 
@@ -142,7 +147,7 @@ export function MobileNavigation({ isOpen, onClose }) {
 
       {/* Drawer Panel */}
       <div
-        className={`relative w-4/5 max-w-sm flex-1 flex flex-col h-full shadow-2xl transition-transform animate-in slide-in-from-left duration-300 z-10 ${
+        className={`relative w-4/5 max-w-xs sm:max-w-sm flex flex-col h-full shadow-2xl transition-transform duration-300 z-10 ${
           isDark ? 'bg-[#0a0a18] text-white border-r border-white/10' : 'bg-white text-gray-900 border-r border-gray-200'
         }`}
       >
@@ -196,7 +201,7 @@ export function MobileNavigation({ isOpen, onClose }) {
         </div>
 
         {/* Search */}
-        <div className="p-4 border-b border-white/5">
+        <div className={`p-4 border-b ${isDark ? 'border-white/10' : 'border-gray-200'}`}>
           <SearchBar />
         </div>
 
@@ -254,7 +259,7 @@ export function MobileNavigation({ isOpen, onClose }) {
           </div>
 
           {user ? (
-            <div className="flex items-center justify-between pt-2 border-t border-white/5">
+            <div className={`flex items-center justify-between pt-2 border-t ${isDark ? 'border-white/10' : 'border-gray-200'}`}>
               <div className="flex items-center gap-2 min-w-0">
                 <div className="w-7 h-7 rounded-full bg-violet-600/30 text-violet-300 flex items-center justify-center font-bold text-xs shrink-0">
                   {user.name ? user.name.charAt(0).toUpperCase() : 'U'}
